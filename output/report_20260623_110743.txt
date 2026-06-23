@@ -1,0 +1,10 @@
+TOPIC: artificial intelligence
+DATE: 2026-06-23
+
+Article 1: Apple's iPhone Camera App Is Getting an AI Upgrade in iOS 27
+URL: https://example.com/article1
+Summary: Apple announced new AI-powered features for the iPhone camera app in iOS 27. The new computational photography enhancements include better low-light performance and improved portrait mode. These features will be powered by on-device machine learning, keeping user privacy intact.
+
+Article 2: Anthropic: AI could escape human control
+URL: https://example.com/article2
+Summary: Anthropic researchers discussed potential risks of advanced AI systems becoming difficult to control. The paper outlines safety measures needed as AI capabilities increase. The team emphasizes the importance of alignment research to ensure AI systems behave as intended.
