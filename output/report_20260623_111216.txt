@@ -1,0 +1,18 @@
+TOPIC: artificial intelligence
+DATE: 2026-06-23
+
+Article 1: Apple’s iPhone Camera App Is Getting an AI Upgrade in iOS 27
+URL: https://www.wired.com/story/apples-iphone-camera-app-is-getting-an-ai-upgrade-in-ios-27/
+Summary: Apple is enhancing its iPhone camera app with Siri integration and AI-powered photo editing tools in iOS 27.  The camera app now offers more intelligent assistance, while the Photos app incorporates AI to enhance and modify images more effectively. Essentially, the device is becoming more intelligent and creative with its camera capabilities.
+
+Article 2: Anthropic: AI could escape human control
+URL: https://www.bbc.co.uk/sounds/play/p0nqck86?at_campaign=rss
+Summary: Anthropic, a US AI research company, has proposed a plan to significantly reduce the pace of AI development globally to mitigate potential risks of uncontrolled advancement. The initiative suggests slowing down innovation across all AI systems to increase human oversight and prevent unforeseen consequences. This move aims to ensure AI remains aligned with human values and goals.
+
+Article 3: Pope Leo calls for being ‘profoundly human’ in the age of AI
+URL: https://www.theverge.com/news/936945/pope-leo-letter-encyclical-ai-anthropic-labor-warfare
+Summary: Pope Leo XIV urged the world to prioritize “profoundly human” values as AI technology advances, warning of potential dangers. His manifesto, "Magnifica Humanitas," calls for careful consideration and protection of humanity amidst the rise of artificial intelligence. Essentially, he’s urging a mindful approach to technological development.
+
+Article 4: But Just What is This ‘Artificial Intelligence’?
+URL: https://hackaday.com/2026/06/03/but-just-what-is-this-artificial-intelligence/
+Summary: Please provide me with the news article! I need the text of the article to summarize it for you. 😊
