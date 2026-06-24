@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetcher import fetch_articles
 from summarizer import summarize_article
 from reporter import save_report
+from history import add_to_history, get_history, clear_history
 
 app = Flask(__name__)
 CORS(app)
@@ -117,6 +118,76 @@ def summarize() -> tuple:
 def health() -> tuple:
     """Health check endpoint."""
     return jsonify({'status': 'ok'}), 200
+
+
+@app.route('/api/history', methods=['GET'])
+def get_search_history() -> tuple:
+    """Get search history (last 10 unique searches)."""
+    try:
+        history = get_history()
+        return jsonify({
+            'status': 'success',
+            'data': {'history': history},
+            'message': f'Retrieved {len(history)} search history items'
+        }), 200
+    except Exception as e:
+        logger.error(f"Failed to get history: {e}")
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+
+@app.route('/api/history', methods=['POST'])
+def save_search_history() -> tuple:
+    """Save a search to history."""
+    try:
+        data = request.get_json()
+
+        if not data or 'query' not in data:
+            return jsonify({
+                'status': 'error',
+                'message': 'Missing required field: query'
+            }), 400
+
+        item = add_to_history(
+            query=data['query'],
+            date_from=data.get('date_from'),
+            date_to=data.get('date_to'),
+            sources=data.get('sources'),
+            keywords=data.get('keywords')
+        )
+
+        return jsonify({
+            'status': 'success',
+            'data': item,
+            'message': 'Added to search history'
+        }), 201
+
+    except Exception as e:
+        logger.error(f"Failed to save to history: {e}")
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+
+@app.route('/api/history', methods=['DELETE'])
+def delete_search_history() -> tuple:
+    """Clear all search history."""
+    try:
+        clear_history()
+        return jsonify({
+            'status': 'success',
+            'message': 'Cleared search history'
+        }), 200
+
+    except Exception as e:
+        logger.error(f"Failed to clear history: {e}")
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
 
 
 if __name__ == '__main__':
