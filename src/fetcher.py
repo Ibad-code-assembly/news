@@ -2,8 +2,10 @@ import os
 import sys
 import logging
 import requests
-from typing import List, Dict
+from typing import List, Dict, Optional
 from dotenv import load_dotenv
+
+from categories import filter_articles_by_category, is_valid_category
 
 # Setup logging
 logging.basicConfig(
@@ -16,18 +18,23 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 
-def fetch_articles(topic: str) -> List[Dict[str, str]]:
+def fetch_articles(topic: str, category: Optional[str] = None) -> List[Dict[str, str]]:
     """
     Fetch news articles from NewsAPI based on a given topic.
 
     Args:
         topic: The search topic string
+        category: Optional category filter (technology, business, science, health, sports, entertainment, general)
 
     Returns:
-        List of article dictionaries with keys: title, content, url
+        List of article dictionaries with keys: title, content, url, source_name, date
         Maximum 5 articles per run.
     """
     try:
+        if category and not is_valid_category(category):
+            print(f"WARNING: Invalid category '{category}'. Using all categories.")
+            category = None
+
         api_key = os.getenv('NEWS_API_KEY')
         if not api_key:
             print("ERROR: NEWS_API_KEY not found in .env file")
@@ -41,7 +48,7 @@ def fetch_articles(topic: str) -> List[Dict[str, str]]:
             'pageSize': 5
         }
 
-        print(f"Fetching articles about {topic}...")
+        print(f"Fetching articles about {topic}" + (f" ({category})" if category else "") + "...")
 
         response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
@@ -65,10 +72,16 @@ def fetch_articles(topic: str) -> List[Dict[str, str]]:
             result.append({
                 'title': article.get('title', 'N/A'),
                 'content': article.get('description', article.get('content', 'N/A')),
-                'url': article.get('url', 'N/A')
+                'url': article.get('url', 'N/A'),
+                'source_name': 'NewsAPI',
+                'date': article.get('publishedAt', '').split('T')[0] if article.get('publishedAt') else 'N/A'
             })
 
-        print(f"Found {len(result)} articles")
+        # Filter by category if specified
+        if category and category.lower() != 'general':
+            result = filter_articles_by_category(result, category)
+
+        print(f"Found {len(result)} articles" + (f" in {category}" if category else ""))
         return result
 
     except requests.exceptions.Timeout:
@@ -89,11 +102,13 @@ def fetch_articles(topic: str) -> List[Dict[str, str]]:
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        print("Usage: python src/fetcher.py <topic>")
+        print("Usage: python src/fetcher.py <topic> [category]")
+        print("Categories: technology, business, science, health, sports, entertainment, general")
         sys.exit(1)
 
     topic = sys.argv[1]
-    articles = fetch_articles(topic)
+    category = sys.argv[2] if len(sys.argv) > 2 else None
+    articles = fetch_articles(topic, category)
 
     print("\nArticles found:")
     for i, article in enumerate(articles, 1):

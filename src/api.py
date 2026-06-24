@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetcher import fetch_articles
 from summarizer import summarize_article
 from reporter import save_report
+from categories import CATEGORIES, is_valid_category
 
 app = Flask(__name__)
 CORS(app)
@@ -41,10 +42,18 @@ def summarize() -> tuple:
                 'message': 'Topic cannot be empty'
             }), 400
 
+        # Get optional category filter
+        category = data.get('category')
+        if category and not is_valid_category(category):
+            return jsonify({
+                'status': 'error',
+                'message': f'Invalid category: {category}. Valid categories: {", ".join(CATEGORIES)}'
+            }), 400
+
         # Fetch articles (suppress stdout from module)
         try:
             with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-                articles = fetch_articles(topic)
+                articles = fetch_articles(topic, category)
         except SystemExit as e:
             return jsonify({
                 'status': 'error',
@@ -111,6 +120,16 @@ def summarize() -> tuple:
             'status': 'error',
             'message': f'Unexpected error: {str(e)}'
         }), 500
+
+
+@app.route('/api/categories', methods=['GET'])
+def get_categories() -> tuple:
+    """Get available news categories."""
+    return jsonify({
+        'status': 'success',
+        'data': {'categories': CATEGORIES},
+        'message': f'Available categories: {", ".join(CATEGORIES)}'
+    }), 200
 
 
 @app.route('/api/health', methods=['GET'])
