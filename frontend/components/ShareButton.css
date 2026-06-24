@@ -1,0 +1,116 @@
+.share-button-container {
+  position: relative;
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background-color: #f5f5f5;
+  color: #666;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.share-button:hover {
+  background-color: #e3f2fd;
+  border-color: #1976d2;
+  color: #1976d2;
+}
+
+.share-button:active {
+  transform: scale(0.98);
+}
+
+.share-icon {
+  font-size: 16px;
+  display: inline-block;
+}
+
+.share-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 180px;
+  overflow: hidden;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: left;
+}
+
+.share-option:hover {
+  background-color: #f5f5f5;
+}
+
+.share-option:active {
+  background-color: #e0e0e0;
+}
+
+.share-option:not(:last-child) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.share-option-icon {
+  font-size: 18px;
+  width: 20px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .share-button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .share-menu {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    min-width: auto;
+  }
+
+  .share-option {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+}
